@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nox Echo - Politique de confidentialité</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1f1f1f 0%,
+          #1f1f34 50%,
+          #1f1f43 100%
+        );
+        min-height: 100vh;
+        color: #ffffff;
+        padding: 24px;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 32px;
+        text-align: center;
+      }
+
+      .language-selector {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      .lang-btn {
+        padding: 12px 20px;
+        min-height: 48px;
+        background: rgba(255, 255, 255, 0);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        color: #ffffff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        flex: 1;
+        min-width: 100px;
+        max-width: 150px;
+      }
+
+      .lang-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+
+      .lang-btn.active {
+        background: linear-gradient(
+          135deg,
+          #4caf50 0%,
+          #26a69a 50%,
+          #00bcd4 100%
+        );
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .content-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        margin-bottom: 32px;
+      }
+
+      .content {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.8;
+      }
+
+      .content h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 24px;
+        margin-bottom: 12px;
+        color: #ffffff;
+      }
+
+      .content h3:first-child {
+        margin-top: 0;
+      }
+
+      .content p {
+        margin-bottom: 16px;
+      }
+
+      .content ul {
+        margin-left: 20px;
+        margin-bottom: 16px;
+      }
+
+      .content li {
+        margin-bottom: 8px;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 24px 16px;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+
+        .lang-btn {
+          min-width: 80px;
+          font-size: 12px;
+          padding: 10px 16px;
+        }
+
+        .content {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1 id="title">Nox Echo - Politique de confidentialité</h1>
+
+        <div class="language-selector">
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn active" data-lang="fr">Français</button>
+          <button class="lang-btn" data-lang="de">Deutsch</button>
+          <button class="lang-btn" data-lang="es">Español</button>
+          <button class="lang-btn" data-lang="it">Italiano</button>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="content" id="content"></div>
+      </div>
+    </div>
+
+    <script>
+      const translations = {
+        en: {
+          title: "Nox Echo - Privacy Policy",
+          content: `Privacy Policy
+
+Last updated: December 2025
+
+1. Access to Notifications
+
+This application uses notification access (Notification Listener Service) solely to analyze notification content locally on your device to decide whether notifications should be displayed or blocked according to rules you define.
+
+2. Local Processing Only
+
+All notifications are processed locally on your device. No notification, metadata, or derived information is:
+• Stored
+• Transmitted
+• Shared
+• Sent to external servers
+
+3. Personal Data
+
+This application does not collect, retain, or process any personal data for commercial or analytical purposes.
+
+4. Third Parties
+
+No data is shared with third parties.
+
+5. Security
+
+Your rules and settings are stored exclusively on your device using Android's secure storage mechanisms.
+
+6. Contact
+
+For questions regarding this privacy policy, please contact us at:
+contact@jvr-freelance.fr
+
+7. Changes to This Policy
+
+We reserve the right to update this privacy policy. Any changes will be posted on this page with an updated revision date.`,
+        },
+        fr: {
+          title: "Nox Echo - Politique de confidentialité",
+          content: `Politique de confidentialité
+
+Dernière mise à jour : Décembre 2025
+
+1. Accès aux notifications
+
+Cette application utilise l'accès aux notifications (Notification Listener Service) uniquement pour analyser localement le contenu des notifications sur votre appareil afin de décider si elles doivent être affichées ou bloquées selon les règles que vous définissez.
+
+2. Traitement local uniquement
+
+Toutes les notifications sont traitées localement sur votre appareil. Aucune notification, métadonnée ou information dérivée n'est :
+• Stockée
+• Transmise
+• Partagée
+• Envoyée vers des serveurs externes
+
+3. Données personnelles
+
+Cette application ne collecte, ne conserve et ne traite aucune donnée personnelle à des fins commerciales ou analytiques.
+
+4. Tiers
+
+Aucune donnée n'est partagée avec des tiers.
+
+5. Sécurité
+
+Vos règles et paramètres sont stockés exclusivement sur votre appareil en utilisant les mécanismes de stockage sécurisés d'Android.
+
+6. Contact
+
+Pour toute question concernant cette politique de confidentialité, veuillez nous contacter à :
+contact@jvr-freelance.fr
+
+7. Modifications de cette politique
+
+Nous nous réservons le droit de mettre à jour cette politique de confidentialité. Toute modification sera publiée sur cette page avec une date de révision mise à jour.`,
+        },
+        de: {
+          title: "Nox Echo - Datenschutzerklärung",
+          content: `Datenschutzerklärung
+
+Zuletzt aktualisiert: Dezember 2025
+
+1. Zugriff auf Benachrichtigungen
+
+Diese Anwendung nutzt den Zugriff auf Benachrichtigungen (Notification Listener Service) ausschließlich, um den Inhalt von Benachrichtigungen lokal auf Ihrem Gerät zu analysieren und zu entscheiden, ob Benachrichtigungen angezeigt oder blockiert werden sollen, entsprechend den von Ihnen definierten Regeln.
+
+2. Nur lokale Verarbeitung
+
+Alle Benachrichtigungen werden lokal auf Ihrem Gerät verarbeitet. Keine Benachrichtigung, Metadaten oder abgeleitete Informationen wird:
+• Gespeichert
+• Übertragen
+• Geteilt
+• An externe Server gesendet
+
+3. Personenbezogene Daten
+
+Diese Anwendung sammelt, speichert oder verarbeitet keine personenbezogenen Daten zu kommerziellen oder analytischen Zwecken.
+
+4. Dritte
+
+Es werden keine Daten mit Dritten geteilt.
+
+5. Sicherheit
+
+Ihre Regeln und Einstellungen werden ausschließlich auf Ihrem Gerät unter Verwendung der sicheren Speichermechanismen von Android gespeichert.
+
+6. Kontakt
+
+Bei Fragen zu dieser Datenschutzerklärung kontaktieren Sie uns bitte unter:
+contact@jvr-freelance.fr
+
+7. Änderungen an dieser Richtlinie
+
+Wir behalten uns das Recht vor, diese Datenschutzerklärung zu aktualisieren. Alle Änderungen werden auf dieser Seite mit einem aktualisierten Revisionsdatum veröffentlicht.`,
+        },
+        es: {
+          title: "Nox Echo - Política de privacidad",
+          content: `Política de privacidad
+
+Última actualización: Diciembre 2025
+
+1. Acceso a las notificaciones
+
+Esta aplicación utiliza el acceso a las notificaciones (Notification Listener Service) únicamente para analizar localmente el contenido de las notificaciones en su dispositivo para decidir si deben mostrarse o bloquearse según las reglas que usted define.
+
+2. Procesamiento local únicamente
+
+Todas las notificaciones se procesan localmente en su dispositivo. Ninguna notificación, metadato o información derivada es:
+• Almacenada
+• Transmitida
+• Compartida
+• Enviada a servidores externos
+
+3. Datos personales
+
+Esta aplicación no recopila, conserva ni procesa datos personales con fines comerciales o analíticos.
+
+4. Terceros
+
+No se comparten datos con terceros.
+
+5. Seguridad
+
+Sus reglas y configuraciones se almacenan exclusivamente en su dispositivo utilizando los mecanismos de almacenamiento seguro de Android.
+
+6. Contacto
+
+Para preguntas sobre esta política de privacidad, contáctenos en:
+contact@jvr-freelance.fr
+
+7. Cambios en esta política
+
+Nos reservamos el derecho de actualizar esta política de privacidad. Cualquier cambio se publicará en esta página con una fecha de revisión actualizada.`,
+        },
+        it: {
+          title: "Nox Echo - Informativa sulla privacy",
+          content: `Informativa sulla privacy
+
+Ultimo aggiornamento: Dicembre 2025
+
+1. Accesso alle notifiche
+
+Questa applicazione utilizza l'accesso alle notifiche (Notification Listener Service) esclusivamente per analizzare localmente il contenuto delle notifiche sul dispositivo per decidere se devono essere visualizzate o bloccate secondo le regole che definisci.
+
+2. Elaborazione solo locale
+
+Tutte le notifiche sono elaborate localmente sul dispositivo. Nessuna notifica, metadato o informazione derivata viene:
+• Memorizzata
+• Trasmessa
+• Condivisa
+• Inviata a server esterni
+
+3. Dati personali
+
+Questa applicazione non raccoglie, conserva o elabora dati personali per scopi commerciali o analitici.
+
+4. Terze parti
+
+Nessun dato viene condiviso con terze parti.
+
+5. Sicurezza
+
+Le tue regole e impostazioni sono memorizzate esclusivamente sul dispositivo utilizzando i meccanismi di archiviazione sicuri di Android.
+
+6. Contatto
+
+Per domande su questa informativa sulla privacy, contattaci a:
+contact@jvr-freelance.fr
+
+7. Modifiche a questa informativa
+
+Ci riserviamo il diritto di aggiornare questa informativa sulla privacy. Eventuali modifiche saranno pubblicate su questa pagina con una data di revisione aggiornata.`,
+        },
+      };
+
+      // Fonction pour formater le contenu avec des titres H3 pour les sections
+      function formatContent(content) {
+        const lines = content.split("\n");
+        let formatted = "";
+        let inParagraph = false;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          // Détecter les lignes qui commencent par un numéro suivi d'un point (titres de section)
+          const sectionTitleMatch = line.match(/^(\d+)\.\s+(.+)$/);
+
+          if (sectionTitleMatch) {
+            // Fermer le paragraphe précédent si nécessaire
+            if (inParagraph) {
+              formatted += "</p>";
+              inParagraph = false;
+            }
+            // Ajouter le titre H3
+            formatted += `<h3>${line}</h3>`;
+          } else if (line.trim() === "") {
+            // Ligne vide - fermer le paragraphe si nécessaire
+            if (inParagraph) {
+              formatted += "</p>";
+              inParagraph = false;
+            }
+            formatted += "<br>";
+          } else {
+            // Ligne de texte normale
+            if (!inParagraph) {
+              formatted += "<p>";
+              inParagraph = true;
+            }
+            // Remplacer les puces • par des listes HTML
+            if (line.trim().startsWith("•")) {
+              if (inParagraph) {
+                formatted += "</p>";
+                inParagraph = false;
+              }
+              // Trouver toutes les puces consécutives
+              let j = i;
+              formatted += "<ul>";
+              while (j < lines.length && lines[j].trim().startsWith("•")) {
+                formatted += `<li>${lines[j].trim().substring(1).trim()}</li>`;
+                j++;
+              }
+              formatted += "</ul>";
+              i = j - 1; // -1 car la boucle for va incrémenter
+            } else {
+              formatted += line + " ";
+            }
+          }
+        }
+
+        // Fermer le dernier paragraphe si nécessaire
+        if (inParagraph) {
+          formatted += "</p>";
+        }
+
+        return formatted;
+      }
+
+      // Fonction pour changer la langue
+      function changeLanguage(lang) {
+        // Mettre à jour le titre
+        document.getElementById("title").textContent = translations[lang].title;
+
+        // Mettre à jour le contenu avec formatage
+        const contentElement = document.getElementById("content");
+        contentElement.innerHTML = formatContent(translations[lang].content);
+
+        // Mettre à jour les boutons actifs
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.remove("active");
+          if (btn.dataset.lang === lang) {
+            btn.classList.add("active");
+          }
+        });
+
+        // Sauvegarder la préférence
+        localStorage.setItem("preferredLanguage", lang);
+
+        // Mettre à jour l'attribut lang de la page
+        document.documentElement.lang = lang;
+      }
+
+      // Initialiser la langue au chargement
+      document.addEventListener("DOMContentLoaded", function () {
+        // Récupérer la langue sauvegardée ou utiliser le français par défaut
+        const savedLang = localStorage.getItem("preferredLanguage") || "fr";
+        changeLanguage(savedLang);
+
+        // Ajouter les écouteurs d'événements aux boutons
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            changeLanguage(this.dataset.lang);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
